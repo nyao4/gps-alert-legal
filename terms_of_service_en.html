@@ -20,7 +20,7 @@
     <div class="eyebrow">GPS ALERT / TERMS OF SERVICE</div>
     <h1>Terms of Service</h1>
     <p>Conditions for GPS Alert's location notifications, automatic place recording, calendar/diary/task management, and external integrations.</p>
-    <p class="meta">App: GPS Alert (Japanese name: GPSアラート) / package: <code>app.gpsalert</code><br>Draft revised: December 11, 2026 / Version 1.3 (draft)<br>Effective date: <span class="placeholder">[To be confirmed for official service launch]</span></p>
+    <p class="meta">App: GPS Alert (Japanese name: GPSアラート) / package: <code>app.gpsalert</code><br>Draft revised: December 11, 2026 / Version 1.4 (draft)<br>Effective date: <span class="placeholder">[To be confirmed for official service launch]</span></p>
     <p><a href="terms_of_service.html" lang="ja" hreflang="ja">日本語</a> · <a href="privacy_policy_en.html">Privacy Policy</a> · <a href="https://nyao4.github.io/gps-alert-legal/">Document home</a></p>
   </header>
   <aside class="notice" aria-label="Draft status">
@@ -97,17 +97,17 @@
       <li>Before purchase, the tax-inclusive price, functions, API/other limits, duration, purchase requirements, and recurring billing status will be clearly displayed. Subscriptions will also disclose billing periods, automatic renewal, cancellation, and access after cancellation.</li>
       <li>Google Play purchases are subject to applicable law and Google Play payment/cancellation/refund conditions. Statutory or Google Play refund/cancellation rights are not categorically denied.</li>
       <li>Stop subscriptions through the purchase source's management interface. Uninstalling, turning off automatic place recording, signing out of plans, or disconnecting Google does not cancel a subscription.</li>
-      <li>Paid Premium plans are billed monthly through Google Play and automatically renew each month until canceled. Verifying and restoring a purchase requires the Google account linked to the plan when it was purchased.</li>
+      <li>Verifying and restoring a Premium purchase requires the Google account linked to the plan when it was purchased.</li>
       <li>Price/plan changes and service closure will be handled with required notices, consent, refunds, and other measures under purchase conditions, applicable law, and store rules.</li>
     </ol>
     <h3>Plans and allowances</h3>
     <ul>
-      <li><strong>7-day free trial.</strong> Eligible Google accounts receive one trial for 168 consecutive hours from their first verified sign-in for plans. The trial includes maps, GPS alerts, events, tasks, and the diary. Online lookups have trial usage limits. No purchase is required to start, and the trial ends without an automatic charge or conversion to a paid plan.</li>
-      <li><strong>Premium (Your key)</strong> requires your own Google Cloud API key and billing setup for supported facility lookups. The App subscription does not cover Google Cloud API charges. Google may charge for use above its no-charge allowance. In-app counts for this plan are measured per device.</li>
-      <li><strong>Premium (Standard) and Premium (DELUX)</strong> use the Operator’s API key for covered online lookups. You do not need to supply an API key. The per-account monthly limits for covered Operator-key requests are five times as high in DELUX as in Standard.</li>
+      <li><strong>7-day free trial.</strong> Eligible Google accounts receive one trial for 168 consecutive hours from their first verified sign-in for plans. No purchase is required to start, and the trial ends without an automatic charge or conversion to a paid plan.</li>
+      <li><strong>Premium</strong> is a Google Play subscription priced at ¥120 per month in Japan, including tax. It renews monthly until canceled. After cancellation, access continues until the paid period ends.</li>
+      <li>During the trial and while Premium is active, you can use the map, capture coordinates, and use on-device features. Online features, including address and place lookups, automatic place lookups, and integration with Google Calendar, Tasks, or Drive, require your own Google Cloud API key to be set. Calendar and other account integrations also require separate authorization with Google.</li>
     </ul>
-    <p>Each API has its own limit. One place search can use both a suggestion request and a details request. Plans using the Operator’s key also have shared allowances. App allowances reset on the first day of each month in Japan time. Unused requests do not carry over. This date is separate from the Google Play billing renewal date.</p>
-    <p>If an API limit is reached, the affected online function may be restricted. The App does not add an automatic overage charge. Maps, saved alerts, and coordinate logging remain available while trial or paid access is active. Reaching a shared limit does not remove obligations promised at purchase or the remedies under this Article.</p>
+    <p>Places API (New) requires an enabled API and billing in your Google Cloud project. Google bills usage above its monthly free allowance separately from your App subscription. The App’s monthly per-device limits are 10,000 search suggestion requests, 10,000 search result requests, and 1,000 automatic facility lookups. A search may use both a suggestion and a result request. The App resets the limits on the first day of each month in Japan time. Unused requests do not carry over. This reset date is separate from the Google Play billing renewal date.</p>
+    <p>If an API limit is reached, the affected online function may be restricted. The App does not add an automatic overage charge. Maps, saved alerts, and coordinate logging remain available while trial or paid access is active. The refund and remedy provisions in this Article continue to apply when an API limit is reached.</p>
     <h3>Cancellation for personal convenience</h3>
     <p>When the trial expires and there is no active paid plan, the App displays only the plans page. Background features such as GPS alerts and automatic place recording also stop. Expiration does not delete existing data. Signing in again with the same account or reinstalling the App does not extend the trial. An internet connection may be required to check access. The plans page provides purchase, restore, subscription management, and links to the Terms and Privacy Policy.</p>
     <p>You can stop the next subscription renewal through <a href="https://play.google.com/store/account/subscriptions">Google Play subscription management</a>. For an ordinary voluntary mid-period cancellation, paid features remain available until the paid period ends, and that period is not ordinarily refunded pro rata. Exceptions under law, purchase disclosures, or Google Play refund conditions apply.</p>
@@ -117,7 +117,7 @@
     <h3>Requests, refund methods, and damages</h3>
     <p>Use Google Play's refund process or the Article 18 contact, providing the order number, affected function, and circumstances. Refunds ordinarily use the original purchase source and payment method; if unavailable, a safe alternative will be individually explained. Passwords/access tokens are unnecessary. After review, the Operator explains the decision, calculation, procedure, and expected timing. These Terms do not impose an independently short request deadline that extinguishes statutory claims.</p>
     <p>Operator-side store or administrative fees are not automatically deducted. <strong>Refunds, repayment of prices, and price reductions are not subject to Article 15's damages cap.</strong> This does not permit double recovery of the same loss.</p>
-    <p>Communication costs and external services you separately contract for follow those contracts. For Premium (Your key), the required setup, potential Google charges, and usage limits are disclosed before purchase.</p>
+    <p>Communication costs and Google Cloud or other services you separately contract for follow those contracts. Key setup requirements, potential Google charges, and the App usage limits are disclosed before purchase.</p>
   </section>
   <section id="content"><h2>Article 9. Your data and rights</h2>
     <p>Rights in notes, events, diaries, images, and other content you enter/create/attach remain with you or their rightful owners. Use information only within the rights needed to process it through the App.</p>
