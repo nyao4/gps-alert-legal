@@ -31,7 +31,7 @@
     <h1>プライバシーポリシー</h1>
     <p><a href="privacy_policy_en.html" lang="en" hreflang="en">English</a> · <a href="terms_of_service.html">利用規約</a> · <a href="https://nyao4.github.io/gps-alert-legal/">文書一覧</a></p>
     <p>「GPSアラート」における位置情報、予定、日記、TODO、画像およびGoogle連携情報の取扱いについて説明します。</p>
-    <p class="meta">対象アプリ：GPSアラート（英語名：GPS Alert）／パッケージ：<code>app.gpsalert</code><br>本案の作成・実装確認日：2026年12月11日／第1.4版（公開前案）<br>施行日：<span class="placeholder">［公開時の施行日を記入］</span></p>
+    <p class="meta">対象アプリ：GPSアラート（英語名：GPS Alert）／パッケージ：<code>app.gpsalert</code><br>本案の作成・実装確認日：2026年12月11日／第1.5版（公開前案）<br>施行日：<span class="placeholder">［公開時の施行日を記入］</span></p>
   </header>
 
   <aside class="notice" aria-label="公開前の確認事項">
@@ -65,7 +65,7 @@
 
   <section id="operator">
     <h2>1. 運営者・適用範囲</h2>
-    <p><span class="placeholder">［運営者の正式名称］</span>（以下「運営者」）は、GPSアラート（以下「本アプリ」）における利用者情報を、本ポリシーに従って取り扱います。本ポリシーは、アプリ内の処理、本アプリが行う外部サービスとの連携および本アプリの規約等を掲載する公開サイトに適用します。本案の改訂日：2026年12月11日／版：1.4。</p>
+    <p><span class="placeholder">［運営者の正式名称］</span>（以下「運営者」）は、GPSアラート（以下「本アプリ」）における利用者情報を、本ポリシーに従って取り扱います。本ポリシーは、アプリ内の処理、本アプリが行う外部サービスとの連携および本アプリの規約等を掲載する公開サイトに適用します。本案の改訂日：2026年12月11日／版：1.5。</p>
     <p>本アプリは、利用者自身の場所に結びついた用事の通知、予定・日記・TODOの管理を目的としています。他人の位置を共有・追跡する機能を提供するものではありません。</p>
     <p>Google等の外部サービス自身の処理には、その事業者の規約・プライバシーポリシーも適用されます。</p>
   </section>
@@ -118,8 +118,8 @@
     <table>
       <thead><tr><th scope="col">送信先・機能</th><th scope="col">送信・保存する情報と目的</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Google Maps / Places・端末の住所サービス</th><td>地図範囲、検索語、住所・座標、施設検索の位置・範囲・言語等を、地図描画・住所検索・施設名取得のため処理します。Placesへの照会は利用者の端末からGoogleへ直接送信します。場所自動記録で照会する場合は、滞在地点の住所や座標をバックグラウンドで送信する場合があります。住所変換には、利用可能なAndroidの住所サービスも使用します。SDKはサービスの維持・改善等のため、端末・SDKの情報、IPアドレス、SDK識別子、障害情報、利用方法に応じた地図操作情報等をGoogleへ送信します。<a href="https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure">Mapsの開示資料</a>・<a href="https://developers.google.com/maps/documentation/places/android-sdk/play-data-disclosure">Placesの開示資料</a>もご確認ください。</td></tr>
-        <tr><th scope="row">運営者のプランサーバー（Google Cloud）</th><td>ログイン、無料体験、購入の確認に必要な情報を処理します。地図・住所・施設の照会情報はこのサーバーを経由しません。通信に伴いホスティング事業者がIPアドレス等を処理する場合があります。</td></tr>
+        <tr><th scope="row">Google Maps / Places・端末の住所サービス</th><td>地図範囲、検索語、住所・座標、施設検索の位置・範囲・言語等を、地図描画・住所検索・施設名取得のため処理します。一般アカウントのPlaces照会は端末からGoogleへ直接送信します。場所自動記録で照会する場合は、滞在地点の住所や座標をバックグラウンドで送信する場合があります。住所変換には、利用可能なAndroidの住所サービスも使用します。SDKはサービスの維持・改善等のため、端末・SDKの情報、IPアドレス、SDK識別子、障害情報、利用方法に応じた地図操作情報等をGoogleへ送信します。<a href="https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure">Mapsの開示資料</a>・<a href="https://developers.google.com/maps/documentation/places/android-sdk/play-data-disclosure">Placesの開示資料</a>もご確認ください。</td></tr>
+        <tr><th scope="row">運営者のプランサーバー（Google Cloud）</th><td>ログイン、無料体験、購入の確認に必要な情報を処理します。一般アカウントの地図・住所・施設照会はこのサーバーを経由しません。運営者の管理者アカウントで照会する場合のみ、検索語、住所・座標、検索範囲、言語などをGoogle PlacesまたはGeocodingへ中継します。通信に伴いホスティング事業者がIPアドレス等を処理する場合があります。</td></tr>
         <tr><th scope="row">Google Play（定期購入）</th><td>購入・決済を処理します。運営者のサーバーは購入トークンをGoogle Playに照会し、契約状態等を確認します。</td></tr>
         <tr><th scope="row">AndroidのGeocoder等</th><td>住所から座標、座標から住所等を求めるため、入力した住所・座標を端末の地名サービスへ渡します。端末・OSの提供元が利用する外部サービスで処理される場合があります。</td></tr>
         <tr><th scope="row">Google Calendar</th><td>タイトル、日時、場所・座標、メモ、記録を識別する情報、画像の参照情報等を送信し、取得・同期します。カレンダーの公開・共有設定によっては、共有相手等も予定や場所情報を閲覧できます。</td></tr>
