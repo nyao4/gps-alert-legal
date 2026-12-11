@@ -20,7 +20,7 @@
     <div class="eyebrow">GPS ALERT / PRIVACY</div>
     <h1>Privacy Policy</h1>
     <p>How GPS Alert handles location, calendar events, diary entries, tasks, images, and information used for Google integration.</p>
-    <p class="meta">App: GPS Alert (Japanese name: GPSアラート) / package: <code>app.gpsalert</code><br>Source and implementation reviewed: November 25, 2026 / Version 1.1 (draft)<br>Effective date: <span class="placeholder">[To be confirmed before official release]</span></p>
+    <p class="meta">App: GPS Alert (Japanese name: GPSアラート) / package: <code>app.gpsalert</code><br>Source and implementation reviewed: December 11, 2026 / Version 1.3 (draft)<br>Effective date: <span class="placeholder">[To be confirmed before official release]</span></p>
     <p><a href="privacy_policy.html" lang="ja" hreflang="ja">日本語</a> · <a href="terms_of_service_en.html">Terms of Service</a> · <a href="https://nyao4.github.io/gps-alert-legal/">Document home</a></p>
   </header>
   <aside class="notice" aria-label="Draft status">
@@ -31,6 +31,7 @@
   <div class="summary"><strong>Key points</strong><ul>
     <li>Location is used for entry/exit alerts and optional automatic place recording and timelines. Depending on settings and permissions, collection may continue while the screen is off or the app is not in the foreground.</li>
     <li>When you authorize Google integration, the app accesses, creates, updates, and deletes events, tasks, and other permitted data in the selected account.</li>
+    <li>Google sign-in for plans, purchase verification, and online allowances use the Operator’s server. Google sign-in for plans is required to start a free trial.</li>
     <li>“Local only” specifies the destination of records. It does not disable external requests for maps, addresses, or place names.</li>
     <li>Deletion from the device, Google services, and backups must each be checked separately.</li>
   </ul></div>
@@ -44,7 +45,7 @@
     <li><a href="#requests">Contact and rights requests</a></li><li><a href="#changes">Policy changes</a></li>
   </ol></nav>
   <section id="operator"><h2>1. Operator and scope</h2>
-    <p><span class="placeholder">[Operator's full legal name]</span> (the “Operator”) handles user information in GPS Alert (the “App”) under this Policy. It covers processing within the App, integrations initiated by the App, and the public website hosting the App's legal documents. Draft revised November 25, 2026; version 1.1.</p>
+    <p><span class="placeholder">[Operator's full legal name]</span> (the “Operator”) handles user information in GPS Alert (the “App”) under this Policy. It covers processing within the App, integrations initiated by the App, and the public website hosting the App's legal documents. Draft revised December 11, 2026; version 1.3.</p>
     <p>The App supports reminders linked to your own places and management of events, diary entries, and tasks. It does not provide a service for sharing or tracking other people's locations.</p>
     <p>External providers' own processing is also subject to their terms and privacy policies.</p>
   </section>
@@ -56,6 +57,10 @@
       <tr><th scope="row">Tasks</th><td>Task names, notes, due dates, completion status, list IDs, and task IDs. Used for local task management and authorized Google Tasks integration.</td></tr>
       <tr><th scope="row">Selected images</th><td>Images you attach to diary entries and their references. Used for display, local storage, and Google Drive storage/restoration according to settings. Original files may contain location or other metadata; the implementation does not systematically remove it.</td></tr>
       <tr><th scope="row">Google authorization</th><td>Permissions you authorize and access tokens, used to authenticate Google API requests. The App does not obtain your Google account password.</td></tr>
+      <tr><th scope="row">Plan sign-in and allowances</th><td>The Operator’s server verifies Google ID tokens. It uses a hash of the Google account identifier, session identifiers and expiry, and the outcome of authorization checks to manage access. The email address checked for authorization is not stored in the plan database. Monthly counts by API are used to enforce allowances and manage costs.</td></tr>
+      <tr><th scope="row">Free trial</th><td>The server saves the trial start and end times linked to a hash of the Google account identifier to check eligibility and prevent repeat trials on the same account. The device also stores eligibility and when it was verified.</td></tr>
+      <tr><th scope="row">Google Play purchases and subscription data</th><td>Purchase token, product identifier, subscription status, expiry, and verification time are used to verify and restore purchases and enable features. Google Play processes payment. The App and the Operator’s plan server do not receive card numbers or other payment credentials.</td></tr>
+      <tr><th scope="row">Your Google Cloud API key</th><td>The key is encrypted using Android Keystore and stored on the device. It authenticates requests to Google Places and is not sent to the Operator’s plan server.</td></tr>
       <tr><th scope="row">Search, communications, and settings</th><td>Search text, coordinates, search regions and language, visible map area, and App settings. Used for maps, address/place searches, and localization. External SDKs also process information such as device details, IP addresses, SDK identifiers, diagnostics, and interaction information.</td></tr>
       <tr><th scope="row">Support inquiries</th><td>Contact details, inquiry content, and materials you voluntarily provide. Used to answer questions, investigate issues, and handle requests requiring identity verification. Do not send unnecessary location history, images, or credentials.</td></tr>
     </tbody></table>
@@ -73,12 +78,14 @@
       <li><strong>Google Tasks:</strong> reads, creates, updates, and deletes authorized task lists and tasks.</li>
       <li><strong>Google Drive:</strong> used for backups/restoration and storing/retrieving diary attachments according to settings.</li></ul>
     <p>The App requests OAuth scopes <code>calendar</code>, <code>tasks</code>, <code>drive.appdata</code>, and <code>drive.file</code> according to the functions used. Calendar permission, in particular, is not limited to the single event currently displayed.</p>
-    <p>Google API data is used only to provide user-facing event, diary, and task display, editing, synchronization, backups, and related functions. It is not used for advertising, data sales, credit decisions, or training general-purpose AI models. Use and transfer of Google API information to other apps follow the Limited Use requirements of the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.</p>
+    <p>Google API data is used to provide the user-facing functions in this Policy, including event, diary, and task display, editing, synchronization and backups, map and place lookups, plan authentication, and purchase verification. It is not used for advertising, data sales, credit decisions, or training general-purpose AI models. Use and transfer of Google API information to other apps follow the Limited Use requirements of the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.</p>
     <p>The Operator does not ordinarily have people read Google API data. Any necessary human access for support is limited to the scope of your express consent or necessary access permitted for legal/security purposes and other allowed cases.</p>
   </section>
   <section id="destinations"><h2>5. Storage and external transmission</h2>
     <table><thead><tr><th scope="col">Destination / function</th><th scope="col">Information and purposes</th></tr></thead><tbody>
-      <tr><th scope="row">Google Maps / Places</th><td>Map areas, search text, addresses/coordinates, place-search locations, areas, and language are processed to draw maps and obtain addresses/facility names. For service maintenance/improvement and related purposes, SDKs send device/SDK information, IP addresses, SDK identifiers, diagnostics, and map interaction information depending on use. See the <a href="https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure">Maps disclosure</a> and <a href="https://developers.google.com/maps/documentation/places/android-sdk/play-data-disclosure">Places disclosure</a>.</td></tr>
+      <tr><th scope="row">Google Maps / Places / Geocoding</th><td>Map areas, search text, addresses/coordinates, place-search locations, areas, and language are processed to draw maps and obtain addresses/facility names. For service maintenance/improvement and related purposes, SDKs send device/SDK information, IP addresses, SDK identifiers, diagnostics, and map interaction information depending on use. See the <a href="https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure">Maps disclosure</a> and <a href="https://developers.google.com/maps/documentation/places/android-sdk/play-data-disclosure">Places disclosure</a>.</td></tr>
+      <tr><th scope="row">Operator’s plan server (Google Cloud)</th><td>Processes information needed for sign-in, free trial eligibility, purchase verification, and usage allowances. For requests using the Operator’s key, it forwards the relevant search text, coordinates, search area or radius, and language to Google Places or Geocoding. Automatic facility lookup may send a stay’s address or coordinates while the App is in the background. The plan database does not store the forwarded search text or coordinates. Places requests made with your own key go from the device to Google. Hosting providers may process IP addresses and other connection information.</td></tr>
+      <tr><th scope="row">Google Play (subscriptions)</th><td>Processes purchases and payments. The Operator’s server submits the purchase token to Google Play to verify subscription status.</td></tr>
       <tr><th scope="row">Android Geocoder and similar services</th><td>Input addresses and coordinates are passed to the device's geocoding service to convert addresses to coordinates or vice versa. They may be processed by external services used by the device/OS provider.</td></tr>
       <tr><th scope="row">Google Calendar</th><td>Titles, dates/times, places/coordinates, notes, record identifiers, and image references are sent, retrieved, and synchronized. Calendar sharing/publication settings may allow other people to view events and location information.</td></tr>
       <tr><th scope="row">Google Tasks</th><td>Task names, due dates, notes, and completion status are sent, retrieved, and synchronized.</td></tr>
@@ -110,10 +117,13 @@
     <li><strong>Timeline points and stay history:</strong> cleaned up according to retention settings. An unlimited setting disables time-based automatic deletion. Cleanup occurs when relevant processing runs; changing a setting does not necessarily erase everything immediately.</li>
     <li><strong>Pending synchronization:</strong> retained as necessary for retries until creation/update/deletion completes or similar processing ends. Offline operation, authorization issues, or quotas may delay completion.</li>
     <li><strong>Google data:</strong> retained until deletion in the relevant service or other service action. Reducing timeline retention does not automatically delete Google Calendar records, Drive images, or backups.</li>
+    <li><strong>Plan data:</strong> Temporary sign-in challenges expire after about five minutes, and sessions ordinarily expire after 30 days. Server usage counters have an expiry of 70 days after their latest update. Record deletion depends on the production automatic-deletion settings and may occur after expiry. Purchase verification records, including purchase tokens, are stored separately from sessions for verification and restoration. Trial records are kept separately from sessions for as long as needed to offer the trial and prevent repeat trials on the same account. See Section 13 for deletion requests. You can remove your API key in the App settings.</li>
     <li><strong>Backups and shared copies:</strong> may remain until deleted at each destination. Restoration may return previously deleted information to the device.</li>
     <li><strong>Support information:</strong> kept only as needed for support, disputes/fraud prevention, legally required retention, and related purposes, then deleted or otherwise appropriately handled.</li>
   </ul></section>
   <section id="deletion"><h2>9. Stopping, disconnecting, and deleting</h2>
+    <h3>Plan sign-in and associated data</h3>
+    <p>To sign out, open Settings and Plans and subscriptions, or use the plans page shown when app access ends. Ending a session, deleting purchase records or usage counters, and canceling a Google Play subscription are separate actions. For deletion of plan data held by the Operator, see the <a href="#requests">Section 13 contact</a>. Clear the API key field and save to remove your key from the App. To disable the key itself, use Google Cloud.</p>
     <h3>On-device records and Google diary entries</h3>
     <p>Use the diary page's diary-data deletion menu to choose local and/or Google Calendar data and all records or a date range. Local diary deletion includes relevant on-device attachments covered by the operation, but is not the same as deleting all raw timeline location history.</p>
     <p>If Google deletion is incomplete because of connectivity, quotas, or other limits, check the result. Retries may be needed; a local operation does not guarantee immediate cloud deletion.</p>
@@ -146,7 +156,8 @@
   <section id="changes"><h2>14. Policy changes</h2>
     <p>This Policy may be revised for changes to functions, external services, or law. Material changes will be explained clearly in the App or public pages, with additional explanations/consent where law or platform rules require. Publication and effective dates will be updated.</p>
   </section>
-  <aside class="notice" aria-label="Operator release checklist"><h2>For the Operator: before official release</h2><ol>
+  <aside class="notice" aria-label="Operator release checklist"><h2>For the Operator: before official release</h2>
+    <p>Before enabling plan sign-in publicly, provide an <a href="https://support.google.com/googleplay/android-developer/answer/13327111?hl=en">account and associated data deletion request path</a> accessible from inside and outside the App. Finalize the purchase record retention and deletion policy and production automatic-deletion settings, and align them with Google Play Data safety.</p><ol>
     <li>Complete the operator, address/representative, contact, and effective-date fields and establish a working contact channel.</li>
     <li>Confirm distribution regions, the treatment of minors, overseas processing, and actual support-data storage. Obtain professional review as needed.</li>
     <li>Implement/test prominent in-app background-location explanations and necessary consent before OS permission requests. This HTML is not a substitute.</li>
